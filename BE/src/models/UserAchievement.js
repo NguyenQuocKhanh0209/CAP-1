@@ -16,7 +16,7 @@ const UserAchievementSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'Habit',
     required: true
-    // ⚠️ Lưu habitId để biết achievement được unlock từ habit nào
+    //  Lưu habitId để biết achievement được unlock từ habit nào
     // NHƯNG KHÔNG dùng trong unique index
   },
   

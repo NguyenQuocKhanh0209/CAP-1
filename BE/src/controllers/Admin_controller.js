@@ -96,8 +96,8 @@ export const getSystemDashboard = async (req, res, next) => {
           alreadyTrained: totalDreams - needsRetraining,
           percentage: retrainingPercentage,
           recommendation: needsRetraining >= 100 ? 
-            '✅ Ready to retrain - sufficient new data' :
-            `⏳ Need ${100 - needsRetraining} more dreams`
+            'Ready to retrain - sufficient new data' :
+            `Need ${100 - needsRetraining} more dreams`
         },
         categories: categoryStats.map(c => ({
           category: c._id,

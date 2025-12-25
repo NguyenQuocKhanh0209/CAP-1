@@ -10,7 +10,7 @@ const CACHE_DURATION = 5 * 60 * 1000;
 
 /**
  * ================================
- * 🆕 CALCULATE AGE FROM DATE OF BIRTH
+ * CALCULATE AGE FROM DATE OF BIRTH
  * ================================
  */
 function calculateAge(dateOfBirth) {
@@ -65,7 +65,7 @@ function determineAgeGroup(age) {
 export const getHabitRecommendations = asyncHandler(async (req, res) => {
   const userId = req.user._id;
 
-  // 🔧 Calculate age từ dateOfBirth hoặc dùng age có sẵn
+  // Calculate age từ dateOfBirth hoặc dùng age có sẵn
   const age = req.user.age || calculateAge(req.user.dateOfBirth);
 
   // Validation: Check age và gender
@@ -115,7 +115,7 @@ export const getHabitRecommendations = asyncHandler(async (req, res) => {
   // Load habits & questions từ cache
   const now = Date.now();
   if (!cachedHabits || !cachedQuestions || now - cacheTime > CACHE_DURATION) {
-    console.log('🔄 Refreshing cache...');
+    console.log('Refreshing cache...');
     const [habitDocs, questionDocs] = await Promise.all([
       HabitSuggestion.find().lean(),
       Question.find().lean()
@@ -124,7 +124,7 @@ export const getHabitRecommendations = asyncHandler(async (req, res) => {
     cachedHabits = habitDocs;
     cachedQuestions = questionDocs;
     cacheTime = now;
-    console.log(`✅ Cache refreshed: ${habitDocs.length} habits, ${questionDocs.length} questions`);
+    console.log(`Cache refreshed: ${habitDocs.length} habits, ${questionDocs.length} questions`);
   }
 
   // Chuyển answers sang object
@@ -134,7 +134,7 @@ export const getHabitRecommendations = asyncHandler(async (req, res) => {
   // Tạo Personalized Engine
   const engine = new HabitRecommendationEngine(cachedHabits, usedQuestions);
   
-  // 🤖 Generate recommendations với AI insights (async!)
+  // Generate recommendations với AI insights (async!)
   const limit = parseInt(req.query.limit, 10) || 5;
   
   try {
@@ -169,7 +169,7 @@ export const getHabitRecommendations = asyncHandler(async (req, res) => {
       
       recommendations: {
         habits: recommendations.habits,
-        insights: recommendations.insights, // 🤖 AI-generated!
+        insights: recommendations.insights, // AI-generated!
         persona: recommendations.persona,
         experienceLevel: recommendations.experienceLevel
       },
@@ -194,7 +194,7 @@ export const getHabitRecommendations = asyncHandler(async (req, res) => {
     });
 
   } catch (error) {
-    console.error('❌ Recommendation error:', error);
+    console.error('Recommendation error:', error);
     res.status(500).json({
       success: false,
       message: 'Có lỗi khi tạo gợi ý. Vui lòng thử lại.',

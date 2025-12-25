@@ -135,7 +135,7 @@ export function clearSpamCache(userId) {
 
 // ========== 4. IMAGE MODERATION (Sightengine + OpenAI) ==========
 export async function loadNSFWModel() {
-    console.log('✅ Image moderation: Sightengine + OpenAI enabled');
+    console.log(' Image moderation: Sightengine + OpenAI enabled');
     return true;
 }
 async function checkImageWithSightengine(imageUrl) {

@@ -162,7 +162,7 @@ const useShield = asyncHandler(async (req, res) => {
 
     res.json({
         success: true,
-        message: `🛡️ Shield đã bảo vệ ngày ${targetDate.toISOString().split('T')[0]}`,
+        message: `Shield đã bảo vệ ngày ${targetDate.toISOString().split('T')[0]}`,
         data: {
             tracking,
             habit: {
@@ -446,20 +446,20 @@ const useReviveToken = asyncHandler(async (req, res) => {
         date: targetDate
     });
 
-    // ✅ SỬA: Nếu chưa có record → TẠO MỚI với status = 'failed' (KHÔNG phải 'revive')
+    // SỬA: Nếu chưa có record → TẠO MỚI với status = 'failed' (KHÔNG phải 'revive')
     if (!tracking) {
         tracking = new HabitTracking({
             userId: req.user.id,
             habitId,
             date: targetDate,
-            status: 'failed',        // ✅ Tạo với 'failed'
-            isProtected: false,      // ✅ Chưa protected
-            protectionType: null,    // ✅ Chưa có type
+            status: 'failed',        // Tạo với 'failed'
+            isProtected: false,      // Chưa protected
+            protectionType: null,    // Chưa có type
             completedCount: 0,
             targetCount: 1
         });
     } else {
-        // ✅ Nếu đã có tracking, kiểm tra điều kiện
+        // Nếu đã có tracking, kiểm tra điều kiện
         
         // Validate: chỉ hồi sinh failed hoặc skipped
         if (tracking.status !== 'failed' && tracking.status !== 'skipped') {
@@ -478,10 +478,10 @@ const useReviveToken = asyncHandler(async (req, res) => {
         }
     }
 
-    // ✅ ĐÁNH DẤU NGÀY ĐÓ ĐƯỢC BẢO VỆ VỚI REVIVE
-    tracking.status = 'revive';           // ✅ Set status = 'revive'
-    tracking.isProtected = true;          // ✅ Đánh dấu protected
-    tracking.protectionType = 'revive';   // ✅ Type = revive
+    //  ĐÁNH DẤU NGÀY ĐÓ ĐƯỢC BẢO VỆ VỚI REVIVE
+    tracking.status = 'revive';           //  Set status = 'revive'
+    tracking.isProtected = true;          //  Đánh dấu protected
+    tracking.protectionType = 'revive';   //  Type = revive
     tracking.notes = tracking.notes 
         ? `${tracking.notes} (Hồi sinh bằng Revive Token)`
         : 'Hồi sinh bằng Revive Token';
@@ -514,7 +514,7 @@ const useReviveToken = asyncHandler(async (req, res) => {
 
     res.json({
         success: true,
-        message: `♻️ Đã hồi sinh streak! Ngày ${date} được bảo vệ`,
+        message: `Đã hồi sinh streak! Ngày ${date} được bảo vệ`,
         protectedDate: date,
         inventory: updatedUser.inventory
     });

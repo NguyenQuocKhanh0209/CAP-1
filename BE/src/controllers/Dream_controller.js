@@ -1,7 +1,7 @@
 import { chat } from '../services/llmService.js';
 import Dream from '../models/Dream.js'; 
 
-// --- 1. PHÂN TÍCH GIẤC MƠ (DÙNG HYBRID AI) ---
+// --- 1. PHÂN TÍCH GIẤC MƠ (HYBRID AI) ---
 export const analyzeDream = async (req, res, next) => {
   try {
     const dreamText = req.body.dreamText || req.body.dream;
@@ -15,16 +15,16 @@ export const analyzeDream = async (req, res, next) => {
       });
     }
 
-    console.log(`[DreamController] 🚀 Đang gửi giấc mơ sang AI Server (Kaggle)...`);
+    console.log(`[DreamController] Đang gửi giấc mơ sang AI Server (Kaggle)...`);
 
     // GỌI LLM SERVICE
-    // Quan trọng: Truyền { provider: 'local' } để nó dùng link Ngrok/Kaggle
+    // Truyền { provider: 'local' } để nó dùng link Ngrok/Kaggle
     const messages = [{ role: 'user', content: dreamText }];
     
     let interpretation = '';
     try {
         const aiResponse = await chat(messages, { 
-            provider: 'local', // <--- Ép dùng model Mistral của bạn
+            provider: 'local', // <--- Ép dùng model Mistral 
             temperature: 0.7 
         });
         interpretation = aiResponse.text;
@@ -37,7 +37,7 @@ export const analyzeDream = async (req, res, next) => {
     }
 
     // TỰ ĐỘNG PHÂN LOẠI CẢM XÚC (ĐỂ HIỆN LÊN APP)
-    // Vì model Mistral trả về văn bản, ta dùng từ khóa để gán nhãn cho đẹp đội hình
+    //model VinaLlama, dùng từ khóa để gán nhãn
     let category = 'neutral';
     const textToCheck = (dreamText + " " + interpretation).toLowerCase();
     
@@ -57,7 +57,7 @@ export const analyzeDream = async (req, res, next) => {
       analyzedAt: new Date()
     });
 
-    console.log("✅ Đã giải mã & lưu xong:", newDream._id);
+    console.log("Đã giải mã & lưu xong:", newDream._id);
 
     // TRẢ VỀ CHO APP
     res.status(201).json({
@@ -67,12 +67,12 @@ export const analyzeDream = async (req, res, next) => {
     });
 
   } catch (error) {
-    console.error("❌ Lỗi Controller:", error);
+    console.error("Lỗi Controller:", error);
     next(error);
   }
 };
 
-// --- 2. CÁC HÀM CŨ (GIỮ NGUYÊN ĐỂ APP KHÔNG BỊ LỖI) ---
+// --- 2. CÁC HÀM  ---
 
 export const getDreamHistory = async (req, res, next) => {
   try {

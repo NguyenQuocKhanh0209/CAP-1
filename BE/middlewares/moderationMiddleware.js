@@ -19,7 +19,7 @@ import ModerationLog from '../src/models/ModerationLog.js';
 import Post from '../src/models/Post.js';
 import Comment from '../src/models/Comment.js';
 
-// ========== RATE LIMITING ==========
+//RATE LIMITING
 
 export const postRateLimit = rateLimit({
     windowMs: 5 * 1000,
@@ -37,7 +37,7 @@ export const commentRateLimit = rateLimit({
     legacyHeaders: false,
 });
 
-// ========== MODERATION MIDDLEWARE ==========
+//MODERATION MIDDLEWARE
 
 export const moderatePost = async (req, res, next) => {
     try {
@@ -62,9 +62,9 @@ export const moderatePost = async (req, res, next) => {
         //     }
         // }
 
-        // === LAYER 1: INSTANT CHECKS ===
+        //LAYER 1: INSTANT CHECKS
 
-        // 1. Text Check (SỬ DỤNG AWAIT CHO API)
+        //1. Text Check (SỬ DỤNG AWAIT CHO API)
         const textCheck = await checkTextProfanity(content);
         if (textCheck.blocked) {
             await updateTrustScore(user._id, 'violation_severe', {
@@ -79,7 +79,7 @@ export const moderatePost = async (req, res, next) => {
             });
         }
 
-        // 1.5. Image Check (ĐỒNG BỘ, reject ngay nếu vi phạm)
+        //1.5. Image Check (ĐỒNG BỘ, reject ngay nếu vi phạm)
         if (images && images.length > 0) {
             const imageUrls = images.map(img => img.url || img);
             const imageCheck = await checkImagesNSFW(imageUrls);
@@ -188,7 +188,7 @@ export const moderateComment = async (req, res, next) => {
     }
 };
 
-// Layer 2: Quét ảnh ngầm
+//Layer 2: Quét ảnh ngầm
 export async function processModerationAsync(contentType, contentId, userId, images = []) {
     try {
         console.log(`🔍 [Layer 2] Processing ${contentType} ${contentId}...`);
@@ -223,7 +223,7 @@ export async function processModerationAsync(contentType, contentId, userId, ima
                     reason: moderationResults.imageCheck.reason,
                     trustScoreChange: -15
                 });
-                console.log(`🚫 ${contentType} rejected due to image violation.`);
+                console.log(`${contentType} rejected due to image violation.`);
                 return;
             }
         }

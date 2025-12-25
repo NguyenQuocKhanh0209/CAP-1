@@ -10,11 +10,11 @@ class StreakProtectionScheduler {
   
   start() {
     if (this.isRunning) {
-      console.log('⚠️  Streak Protection Scheduler already running');
+      console.log('  Streak Protection Scheduler already running');
       return;
     }
     
-    console.log('🛡️  Starting Streak Protection Scheduler...');
+    console.log('  Starting Streak Protection Scheduler...');
     this.isRunning = true;
     
     // Job 1: Check streak risks (21:00 daily)
@@ -27,7 +27,7 @@ class StreakProtectionScheduler {
     
     // Job 2: Check and unfreeze (00:01 daily)
     this.unfreezeCheckJob = cron.schedule('1 0 * * *', async () => {
-      console.log('\n🔓 Checking frozen habits...');
+      console.log('\n Checking frozen habits...');
       await streakProtectionService.checkAndUnfreeze();
     }, {
       scheduled: true,
@@ -50,7 +50,7 @@ class StreakProtectionScheduler {
       this.unfreezeCheckJob.stop();
     }
     this.isRunning = false;
-    console.log('🛑 Streak Protection Scheduler stopped');
+    console.log(' Streak Protection Scheduler stopped');
   }
   
   getStatus() {
@@ -65,7 +65,7 @@ class StreakProtectionScheduler {
   }
   
   async triggerNow() {
-    console.log('🔧 Manual trigger...');
+    console.log(' Manual trigger...');
     await streakProtectionService.checkAllHabitsStreakRisk();
     await streakProtectionService.checkAndUnfreeze();
   }

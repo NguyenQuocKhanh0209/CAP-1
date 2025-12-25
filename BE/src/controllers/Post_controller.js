@@ -8,7 +8,7 @@ import ModerationLog from '../models/ModerationLog.js';
 import { processModerationAsync } from '../../middlewares/moderationMiddleware.js';
 import { canBypassModeration } from '../../middlewares/requireModerator.js';
 import mongoose from 'mongoose';
-
+import moderationService from '../services/moderationService.js';
 // ========== POST CRUD ==========
 
 // Tạo bài viết mới

@@ -20,7 +20,7 @@ class AchievementService {
         existingAchievements.map(a => a.achievementId)
       );
 
-      console.log(`🔒 User đã unlock ${unlockedGlobalIds.size} achievements (global)`);
+      console.log(`🔒User đã unlock ${unlockedGlobalIds.size} achievements (global)`);
       for (const [key, achievement] of Object.entries(ACHIEVEMENTS)) {
         if (unlockedGlobalIds.has(achievement.id)) {
           console.log(`⏭️  Skip "${achievement.title}" - Đã unlock trước đó`);

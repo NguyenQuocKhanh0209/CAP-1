@@ -27,7 +27,7 @@ const surveyResponseSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // =============================
-// 📊 USER ANALYSIS SCHEMA
+// USER ANALYSIS SCHEMA
 // =============================
 const userAnalysisSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
@@ -47,7 +47,7 @@ const userAnalysisSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // =============================
-// 💡 HABIT SUGGESTION SCHEMA
+// HABIT SUGGESTION SCHEMA
 // =============================
 const habitSuggestionSchema = new mongoose.Schema({
     name: { type: String, required: true },
@@ -71,14 +71,14 @@ const habitSuggestionSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 // ===========================================
-// 🧠 USER SURVEY SESSION SCHEMA (ĐÃ SỬA LỖI E11000)
+// USER SURVEY SESSION SCHEMA (ĐÃ SỬA LỖI E11000)
 // ===========================================
 const userSurveySessionSchema = new mongoose.Schema({
     userId: { 
         type: mongoose.Schema.Types.ObjectId, 
         ref: 'User', 
         required: true,
-        // ✅ ĐÃ BỎ: unique: true
+        // ĐÃ BỎ: unique: true
     },
     questions: {
         type: [questionSchema],
@@ -109,7 +109,7 @@ const userSurveySessionSchema = new mongoose.Schema({
     strict: true
 });
 
-// 🛠️ ĐIỂM SỬA LỖI CHÍNH: Thêm Unique Index với Partial Filter
+//  ĐIỂM SỬA LỖI CHÍNH: Thêm Unique Index với Partial Filter
 // Index này đảm bảo CHỈ có MỘT document với cùng userId mà có isCompleted: false
 userSurveySessionSchema.index(
     { userId: 1 }, 
@@ -123,7 +123,7 @@ userSurveySessionSchema.index(
 userSurveySessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 // =============================
-// 📤 MODEL EXPORTS
+// MODEL EXPORTS
 // =============================
 const Question = mongoose.model('Question', questionSchema);
 const SurveyResponse = mongoose.model('SurveyResponse', surveyResponseSchema);

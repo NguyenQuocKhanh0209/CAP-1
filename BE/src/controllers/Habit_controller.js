@@ -109,7 +109,7 @@ const createHabit = asyncHandler(async (req, res) => {
     suggestionId
   } = req.body;
 
-  // 🧩 Validate bắt buộc
+  // Validate bắt buộc
   if (!name || !category) {
     return res.status(400).json({
       success: false,
@@ -117,7 +117,7 @@ const createHabit = asyncHandler(async (req, res) => {
     });
   }
 
-  // 🧩 Validate cho trackingMode
+  // Validate cho trackingMode
   if (!['check', 'count'].includes(trackingMode || 'check')) {
     return res.status(400).json({
       success: false,
@@ -136,7 +136,7 @@ const createHabit = asyncHandler(async (req, res) => {
   // Lấy số thứ tự của habit để sắp xếp UI
   const habitCount = await Habit.countDocuments({ userId, isActive: true });
 
-  // 🧩 Tạo habit mới
+  // Tạo habit mới
   const newHabit = new Habit({
     userId,
     name,
@@ -196,7 +196,7 @@ const updateHabit = asyncHandler(async (req, res) => {
     'name', 'description', 'icon', 'color',
     'frequency', 'customFrequency',
     'category', 'habitType',
-    // 'trackingMode', // ❌ Không cho sửa trackingMode
+    // 'trackingMode', // Không cho sửa trackingMode
     'targetCount', 'unit',
     'startDate', 'endDate',
     'isActive',
@@ -266,7 +266,7 @@ const updateHabit = asyncHandler(async (req, res) => {
 
   //  Enforce rules dựa trên trackingMode
   if (trackingMode === 'check') {
-    // ❌ Không cho sửa targetCount/unit khi ở mode check
+    // Không cho sửa targetCount/unit khi ở mode check
     if (body.targetCount !== undefined || body.unit !== undefined) {
       return res.status(400).json({
         success: false,
@@ -618,7 +618,7 @@ const getHabitTrackings = asyncHandler(async (req, res) => {
     stats.completionRate = Math.round((stats.completed / stats.total) * 100);
   }
 
-  // ✨ NEW: Get sub-trackings if date is specified and COUNT mode
+  // NEW: Get sub-trackings if date is specified and COUNT mode
   let subTrackings = undefined;
   if (date && habit.trackingMode === 'count' && trackings.length > 0) {
     const filterDate = new Date(date + 'T00:00:00.000Z');
@@ -697,7 +697,7 @@ const updateHabitTracking = asyncHandler(async (req, res) => {
     });
   }
 
-  // ⚠️ CHỈ CHO CHECK MODE
+  // CHỈ CHO CHECK MODE
   if (habit.trackingMode === 'count') {
     return res.status(400).json({
       success: false,
@@ -818,7 +818,7 @@ const deleteHabitTracking = asyncHandler(async (req, res) => {
     });
   }
 
-  // ⚠️ CHỈ CHO CHECK MODE
+  // CHỈ CHO CHECK MODE
   if (habit.trackingMode === 'count') {
     return res.status(400).json({
       success: false,
@@ -879,7 +879,7 @@ const deleteHabitTrackingDay = asyncHandler(async (req, res) => {
     });
   }
 
-  // ⚠️ CHỈ CHO COUNT MODE
+  // CHỈ CHO COUNT MODE
   if (habit.trackingMode === 'check') {
     return res.status(400).json({
       success: false,
@@ -1784,7 +1784,7 @@ function getValidationRules(habit, quantity, durationMinutes) {
     'hơi thở': { min: 3, tolerance: 0.2, type: 'exact', name: 'phút', message: 'Thực hành hít thở sâu' },
   };
 
-  // 🔍 Tìm rule phù hợp
+  // Tìm rule phù hợp
   let matchedRule = null;
   for (const [key, rule] of Object.entries(rules)) {
     if (unit.includes(key)) {
@@ -1793,7 +1793,7 @@ function getValidationRules(habit, quantity, durationMinutes) {
     }
   }
 
-  // ❌ Không khớp rule nào → chỉ kiểm tra duration không vượt quá 24h
+  // Không khớp rule nào → chỉ kiểm tra duration không vượt quá 24h
   if (!matchedRule) {
     if (durationMinutes > 24 * 60) {
       return {
@@ -1891,7 +1891,7 @@ export async function updateHabitStats(habitId, userId, checkAchievements = true
       const isCompleted = tracking && tracking.status === 'completed';
       const isFrozenDay = tracking && tracking.status === 'frozen';
       
-      // ✅ SỬA: Kiểm tra isProtected VÀ protectionType
+      // SỬA: Kiểm tra isProtected VÀ protectionType
       const isProtectedDay = tracking && 
                             tracking.isProtected === true &&
                             (tracking.protectionType === 'shield' || tracking.protectionType === 'revive');
@@ -1902,7 +1902,7 @@ export async function updateHabitStats(habitId, userId, checkAchievements = true
         checkDate >= habit.streakProtection.frozenStartDate &&
         checkDate <= habit.streakProtection.frozenEndDate;
 
-      // ✅ SỬA: Coi protected day như completed
+      // SỬA: Coi protected day như completed
       const countAsCompleted = isCompleted || isProtectedDay;
 
       if (countAsCompleted) {
@@ -1922,7 +1922,7 @@ export async function updateHabitStats(habitId, userId, checkAchievements = true
         }
       }
 
-      // ✅ SỬA: Break nếu failed KHÔNG có protection
+      // SỬA: Break nếu failed KHÔNG có protection
       if (!tracking || 
           (tracking.status === 'failed' && !tracking.isProtected) ||
           (tracking.status === 'skipped' && !tracking.isProtected)) {

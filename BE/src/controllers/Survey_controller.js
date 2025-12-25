@@ -8,7 +8,7 @@ import {
 import { HabitRecommendationEngine } from '../utils/recommend.js';
 
 // ==========================================
-// 📋 PUBLIC: Get ALL survey questions
+// PUBLIC: Get ALL survey questions
 // ==========================================
 const getSurveyQuestions = asyncHandler(async (req, res) => {
   res.json({
@@ -139,7 +139,7 @@ const getRandomSurveyQuestions = asyncHandler(async (req, res) => {
 });
 
 // ==========================================
-// 🔒 NEW: Get or Create User Survey Session
+// NEW: Get or Create User Survey Session
 // ==========================================
 const getUserSurveySession = asyncHandler(async (req, res) => {
   const userId = req.user._id;
@@ -185,7 +185,7 @@ const getUserSurveySession = asyncHandler(async (req, res) => {
 });
 
 // ==========================================
-// 🔒 NEW: Submit Survey Answers
+// NEW: Submit Survey Answers
 // ==========================================
 const submitSurveyAnswers = asyncHandler(async (req, res) => {
   const userId = req.user._id;
@@ -234,7 +234,7 @@ const submitSurveyAnswers = asyncHandler(async (req, res) => {
 });
 
 // ==========================================
-// 🔒 NEW: Get Survey Results + Recommendations
+// NEW: Get Survey Results + Recommendations
 // ==========================================
 const getUserSurveyResults = asyncHandler(async (req, res) => {
   const userId = req.user._id;
@@ -283,7 +283,7 @@ const getUserSurveyResults = asyncHandler(async (req, res) => {
 });
 
 // ==========================================
-// 🔒 BONUS: Reset Survey Session
+// BONUS: Reset Survey Session
 // ==========================================
 const resetSurveySession = asyncHandler(async (req, res) => {
   const userId = req.user._id;
@@ -307,7 +307,7 @@ const resetSurveySession = asyncHandler(async (req, res) => {
 });
 
 // ==========================================
-// 🔒 BONUS: Get User History
+// BONUS: Get User History
 // ==========================================
 const getUserSurveyHistory = asyncHandler(async (req, res) => {
   const userId = req.user._id;
@@ -384,7 +384,7 @@ function selectQuestionsByStrategy(questions, numQuestions, strategy) {
 }
 
 // ==========================================
-// 📤 EXPORTS
+// EXPORTS
 // ==========================================
 export {
   // Public

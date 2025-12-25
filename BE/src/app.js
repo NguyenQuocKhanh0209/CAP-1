@@ -72,7 +72,7 @@ const PORT = process.env.PORT || 5000;
 
 // THAY ĐỔI Ở ĐÂY - Dùng connectDB() thay vì mongoose.connect()
 connectDB().then(async () => {
-  console.log('✅ Database connection successful');
+  console.log(' Database connection successful');
   
   // Khởi tạo image moderation model
   await loadNSFWModel();
@@ -86,10 +86,10 @@ connectDB().then(async () => {
   scheduleDailyModelRetraining();
   
   app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(` Server running on port ${PORT}`);
   });
 }).catch((error) => {
-  console.error('❌ Failed to start server:', error);
+  console.error(' Failed to start server:', error);
   process.exit(1);
 });
 

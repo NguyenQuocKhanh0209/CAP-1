@@ -104,9 +104,6 @@ export const getContentForReview = async (req, res, next) => {
                 return res.status(404).json({ success: false, message: 'Người dùng không tồn tại' });
             }
 
-            // Structure like post/comment for consistent FE handling, or handle differing structure in FE
-            // FE expects content.userId object usually. For user, content IS the user.
-            // Let's adjust structure:
             content = {
                 ...user,
                 userId: user // Self-referencing so FE accessing content.userId works

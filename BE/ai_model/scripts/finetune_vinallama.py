@@ -1,10 +1,10 @@
 import os
 import time
 
-# ==============================================================================
+#can file dataset sạch, input output day du
+
 # 0. CÀI ĐẶT MÔI TRƯỜNG (CHẠY 1 LẦN)
-# ==============================================================================
-print("⏳ Đang thiết lập môi trường sạch...")
+print("Đang thiết lập môi trường sạch...")
 
 # Cài đặt bộ tứ quyền lực cho Fine-tuning 4-bit
 # -U: Upgrade lên bản mới nhất ổn định
@@ -15,11 +15,9 @@ print("⏳ Đang thiết lập môi trường sạch...")
 os.system("pip install -q -U bitsandbytes peft accelerate datasets trl")
 os.system("pip install -q -U transformers") 
 
-print("✅ Đã cài xong thư viện! Đang khởi động Training...")
+print("Đã cài xong thư viện! Đang khởi động Training...")
 
-# ==============================================================================
 # 1. IMPORT & CẤU HÌNH
-# ==============================================================================
 import torch
 import pandas as pd
 from datasets import Dataset
@@ -37,13 +35,13 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 MODEL_NAME = "vilm/vinallama-7b-chat"
 NEW_MODEL_NAME = "vinallama-dream-interpreter"
 
-# 👇 Đường dẫn file dữ liệu của bạn (Kiểm tra kỹ tên folder)
+# Đường dẫn file dữ liệu của bạn (Kiểm tra kỹ tên folder)
 DATA_PATH = "/kaggle/input/dreamed/dream_data_vietnamese_v2.csv"
 
 # ==============================================================================
 # 2. XỬ LÝ DỮ LIỆU
 # ==============================================================================
-print(f"📖 Đang đọc dữ liệu từ: {DATA_PATH}")
+print(f"Đang đọc dữ liệu từ: {DATA_PATH}")
 
 try:
     df = pd.read_csv(DATA_PATH)
@@ -62,16 +60,15 @@ try:
         raise ValueError(f"File thiếu cột 'dream' hoặc 'output'. Các cột hiện có: {list(df.columns)}")
     
     dataset = Dataset.from_pandas(df[['dream', 'output']])
-    print(f"✅ Dữ liệu OK: {len(dataset)} dòng.")
+    print(f"Dữ liệu OK: {len(dataset)} dòng.")
 
 except Exception as e:
-    print(f"❌ Lỗi dữ liệu: {e}")
+    print(f"Lỗi dữ liệu: {e}")
     exit()
 
-# ==============================================================================
+
 # 3. TẢI MODEL & TOKENIZER
-# ==============================================================================
-print("⏳ Đang tải Vinallama (Sẽ mất khoảng 2-3 phút)...")
+print("Đang tải Vinallama (Sẽ mất khoảng 2-3 phút)...")
 
 try:
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
@@ -99,12 +96,10 @@ try:
     model = prepare_model_for_kbit_training(model)
     
 except Exception as e:
-    print(f"❌ Lỗi tải Model: {e}")
+    print(f" Lỗi tải Model: {e}")
     exit()
 
-# ==============================================================================
 # 4. GẮN LORA ADAPTER
-# ==============================================================================
 peft_config = LoraConfig(
     r=16,
     lora_alpha=32,
@@ -117,9 +112,7 @@ peft_config = LoraConfig(
 model = get_peft_model(model, peft_config)
 model.print_trainable_parameters()
 
-# ==============================================================================
-# 5. FORMAT DỮ LIỆU (CHATML CHO VINALLAMA)
-# ==============================================================================
+# 5. FORMAT DỮ LIỆU (VINALLAMA)
 def format_chatml(example):
     # Prompt ép khuôn chuyên gia
     text = f"""<|im_start|>system
@@ -145,12 +138,10 @@ Bạn là một chuyên gia tâm lý và phong thủy uy tín. Hãy giải mã g
 print("🛠 Đang xử lý dữ liệu...")
 tokenized_dataset = dataset.map(format_chatml, remove_columns=dataset.column_names)
 
-# ==============================================================================
 # 6. BẮT ĐẦU TRAIN
-# ==============================================================================
 training_args = TrainingArguments(
     output_dir="./results_vinallama",
-    num_train_epochs=1,              # 1 Epoch là đủ với 1000 dòng
+    num_train_epochs=1,              # 1 Epoch với 1000 dòng
     per_device_train_batch_size=4,
     gradient_accumulation_steps=2,
     optim="paged_adamw_32bit",
@@ -173,16 +164,14 @@ trainer = Trainer(
     data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
 )
 
-print("🚀 START TRAINING...")
+print("START TRAINING...")
 trainer.train()
 
-# ==============================================================================
-# 7. LƯU THÀNH QUẢ
-# ==============================================================================
+# 7. LƯU
 save_path = f"/kaggle/working/{NEW_MODEL_NAME}"
-print(f"💾 Đang lưu model tại: {save_path}")
+print(f"Đang lưu model tại: {save_path}")
 
 trainer.model.save_pretrained(save_path)
 tokenizer.save_pretrained(save_path)
 
-print("✅ TRAINING THÀNH CÔNG! Hãy tải folder về.")
+print("TRAINING THÀNH CÔNG! Hãy tải folder về.")
